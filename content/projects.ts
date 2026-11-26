@@ -1,0 +1,136 @@
+import type { Project } from "@/types/content";
+
+export const projects: Project[] = [
+  {
+    slug: "photon-compliance",
+    name: "Project Photon compliance platform",
+    published: true,
+    featured: true,
+    isClientWork: null,
+    permissionConfirmed: false,
+    status: "TODO: active, completed, paused or ended",
+    summary: "TODO: one-line description",
+    role: "TODO: your exact role",
+    teamContext: "TODO: what others owned",
+    stack: [],
+    visual: null,
+    links: { demo: null, repo: null },
+    caseStudy: {
+      problem: "TODO:",
+      audience: "TODO:",
+      myRole: "TODO:",
+      built: "TODO:",
+      tradeoff: "TODO:",
+      result: "TODO:",
+      next: "TODO:",
+    },
+  },
+  {
+    slug: "erp-pos-inventory",
+    name: "ERP / POS and inventory software",
+    published: true,
+    featured: true,
+    isClientWork: null,
+    permissionConfirmed: false,
+    status: "TODO: active, completed, paused or ended",
+    summary: "TODO: one-line description",
+    role: "TODO: your exact role",
+    teamContext: "TODO: what others owned",
+    stack: [],
+    visual: null,
+    links: { demo: null, repo: null },
+    caseStudy: {
+      problem: "TODO:",
+      audience: "TODO:",
+      myRole: "TODO:",
+      built: "TODO:",
+      tradeoff: "TODO:",
+      result: "TODO:",
+      next: "TODO:",
+    },
+  },
+  {
+    slug: "meal-logging",
+    name: "Meal recognition and logging application",
+    published: true,
+    featured: true,
+    isClientWork: null,
+    permissionConfirmed: false,
+    status: "TODO: active, completed, paused or ended",
+    summary: "TODO: one-line description",
+    role: "TODO: your exact role",
+    teamContext: "TODO: what others owned",
+    stack: [],
+    visual: null,
+    links: { demo: null, repo: null },
+    caseStudy: {
+      problem: "TODO:",
+      audience: "TODO:",
+      myRole: "TODO:",
+      built: "TODO:",
+      tradeoff: "TODO:",
+      result: "TODO:",
+      next: "TODO:",
+    },
+  },
+  {
+    slug: "ai-employee-management",
+    name: "AI employee-management system",
+    published: false,
+    featured: false,
+    isClientWork: null,
+    permissionConfirmed: false,
+    status: "TODO: active, completed, paused or ended",
+    summary: "TODO: one-line description",
+    role: "TODO: your exact role",
+    teamContext: "TODO: what others owned",
+    stack: [],
+    visual: null,
+    links: { demo: null, repo: null },
+    caseStudy: {
+      problem: "TODO:",
+      audience: "TODO:",
+      myRole: "TODO:",
+      built: "TODO:",
+      tradeoff: "TODO:",
+      result: "TODO:",
+      next: "TODO:",
+    },
+  },
+  {
+    slug: "document-extraction",
+    name: "Document extraction product",
+    published: true,
+    featured: true,
+    isClientWork: null,
+    permissionConfirmed: false,
+    status: "TODO: active, completed, paused or ended",
+    summary: "TODO: one-line description",
+    role: "TODO: your exact role",
+    teamContext: "TODO: what others owned",
+    stack: [],
+    visual: null,
+    links: { demo: null, repo: null },
+    caseStudy: {
+      problem: "TODO:",
+      audience: "TODO:",
+      myRole: "TODO:",
+      built: "TODO:",
+      tradeoff: "TODO:",
+      result: "TODO:",
+      next: "TODO:",
+    },
+  },
+];
+
+export function getPublishedProjects(): Project[] {
+  return projects.filter((p) => p.published);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return projects.filter((p) => p.published && p.featured);
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug && p.published);
+}

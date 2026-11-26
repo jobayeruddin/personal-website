@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Colors */
+  --color-bg: #F5F1E8;
+  --color-surface: #FFFDF8;
+  --color-ink: #1C1B18;
+  --color-ink-muted: #5C584E;
+  --color-accent: #A93610;
+  --color-on-accent: #FFFDF8;
+  --color-rule: #D8D1C0;
+  --color-control-border: #7A7465;
+  --color-dark-bg: #171612;
+  --color-dark-ink: #F2EEE3;
+  --color-dark-muted: #B7B1A2;
+  --color-dark-accent: #FF8A5C;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
