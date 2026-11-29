@@ -10,9 +10,33 @@ export function ContactBlock() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="w-full py-24 px-5 sm:px-8 lg:px-16 bg-dark-bg text-dark-ink"
+      className="w-full py-24 px-5 sm:px-8 lg:px-16 bg-dark-bg text-dark-ink relative"
     >
-      <div className="mx-auto max-w-[1200px]">
+      {/* Subtle wave edge between light and dark sections */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-8 w-full pointer-events-none overflow-hidden"
+        style={{ zIndex: 1 }}
+      >
+        <svg
+          className="w-full h-full"
+          preserveAspectRatio="none"
+          viewBox="0 0 1200 50"
+        >
+          <path
+            d="M0 50
+               Q 200 30 400 40
+               Q 600 50 800 35
+               Q 1000 20 1200 40
+               L 1200 50
+               L 0 50 Z"
+            fill="#F1F4F2"
+            opacity="0.15"
+          />
+        </svg>
+      </div>
+
+      <div className="mx-auto max-w-[1200px] relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="max-w-[65ch]">
             <h2

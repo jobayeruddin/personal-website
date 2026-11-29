@@ -74,14 +74,23 @@ npm run check:release      # Fail on placeholders, missing permissions, missing 
 
 ## Design System
 
+**Direction: Editorial digital studio, where mountains meet the ocean.** Misty light pages, deep-ocean dark sections, strong type, generous whitespace, clear project separation. Original flat inline SVG scenery (ridgelines + water lines) in hero; page transitions from mountains to deep water. Scenery is decorative (`aria-hidden`), never reduces text contrast.
+
 Colors, type scale, spacing, and motion defined in `styles/globals.css` as CSS custom properties. Tailwind `@theme` maps them to utility classes.
 
 Key tokens:
-- `--color-bg` `#F5F1E8` — page background
-- `--color-surface` `#FFFDF8` — card background
-- `--color-ink` `#1C1B18` — main text
-- `--color-accent` `#A93610` — links, primary buttons
-- `--color-dark-bg` `#171612` — dark sections
+- `--color-bg` `#F1F4F2` — page (sea mist)
+- `--color-surface` `#FBFDFC` — cards
+- `--color-ink` `#13262E` — main text
+- `--color-ink-muted` `#4A5F66` — secondary text
+- `--color-accent` `#0B5F73` — links, primary buttons (ocean teal)
+- `--color-on-accent` `#FBFDFC` — text on accent
+- `--color-rule` `#CBD8D6` — decorative dividers
+- `--color-control-border` `#657B80` — input/control edges
+- `--color-dark-bg` `#0A1F2A` — deep-ocean sections
+- `--color-dark-ink` `#EAF2F1` — text on dark
+- `--color-dark-muted` `#A3BBC0` — secondary text on dark
+- `--color-dark-accent` `#6FD0D6` — accent on dark
 
 ## Content Management
 

@@ -5,19 +5,19 @@
   --font-sans: "Inter", sans-serif;
   --font-mono: "Fira Code", monospace;
 
-  /* Colors */
-  --color-bg: #F5F1E8;
-  --color-surface: #FFFDF8;
-  --color-ink: #1C1B18;
-  --color-ink-muted: #5C584E;
-  --color-accent: #A93610;
-  --color-on-accent: #FFFDF8;
-  --color-rule: #D8D1C0;
-  --color-control-border: #7A7465;
-  --color-dark-bg: #171612;
-  --color-dark-ink: #F2EEE3;
-  --color-dark-muted: #B7B1A2;
-  --color-dark-accent: #FF8A5C;
+  /* Colors - Ocean/Mountain */
+  --color-bg: #F1F4F2;
+  --color-surface: #FBFDFC;
+  --color-ink: #13262E;
+  --color-ink-muted: #4A5F66;
+  --color-accent: #0B5F73;
+  --color-on-accent: #FBFDFC;
+  --color-rule: #CBD8D6;
+  --color-control-border: #657B80;
+  --color-dark-bg: #0A1F2A;
+  --color-dark-ink: #EAF2F1;
+  --color-dark-muted: #A3BBC0;
+  --color-dark-accent: #6FD0D6;
 }
 
 @layer base {
@@ -25,5 +25,23 @@
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
