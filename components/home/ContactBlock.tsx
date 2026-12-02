@@ -4,53 +4,28 @@ import { siteConfig } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
 
 export function ContactBlock() {
-  const closingLine =
-    "If you're building something useful, I'd like to hear about it.";
-
   return (
     <section
       aria-labelledby="contact-heading"
-      className="w-full py-24 px-5 sm:px-8 lg:px-16 bg-dark-bg text-dark-ink relative"
+      className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-bg"
     >
-      {/* Subtle wave edge between light and dark sections */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-8 w-full pointer-events-none overflow-hidden"
-        style={{ zIndex: 1 }}
-      >
-        <svg
-          className="w-full h-full"
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 50"
-        >
-          <path
-            d="M0 50
-               Q 200 30 400 40
-               Q 600 50 800 35
-               Q 1000 20 1200 40
-               L 1200 50
-               L 0 50 Z"
-            fill="#F1F4F2"
-            opacity="0.15"
-          />
-        </svg>
-      </div>
-
-      <div className="mx-auto max-w-[1200px] relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div className="max-w-[65ch]">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-[65ch]">
+          <div>
             <h2
-              className="text-[clamp(1.875rem,1.4rem+2vw,3rem)] leading-[1.1] font-[600] font-serif tracking-tight text-dark-ink mb-4"
+              className="font-display font-semibold leading-[1.1] tracking-tight text-ink text-[clamp(1.875rem,1.4rem+2vw,3rem)] mb-4"
               id="contact-heading"
             >
-              Let&apos;s talk
+              Let&apos;s collaborate
             </h2>
-            <p className="text-dark-muted leading-[1.6] mb-8">{closingLine}</p>
+            <p className="text-ink-muted leading-[1.6] text-lg mb-8">
+              Write me an email and I will respond within 1 business day.
+            </p>
 
             <address className="not-italic space-y-4 text-base">
               <a
-                className="inline-flex items-center gap-2 text-dark-ink hover:text-dark-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg rounded-[4px] px-2 py-1 font-medium"
-                href={siteConfig.email}
+                className="inline-flex items-center gap-2 text-ink hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2 py-1 font-medium"
+                href={`mailto:${siteConfig.email}`}
               >
                 <svg
                   aria-hidden="true"
@@ -71,7 +46,7 @@ export function ContactBlock() {
               <div className="flex flex-wrap gap-4">
                 {siteConfig.links.github && (
                   <a
-                    className="inline-flex items-center gap-2 text-dark-muted hover:text-dark-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg rounded-[4px] px-2 py-1"
+                    className="inline-flex items-center gap-2 text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2 py-1"
                     href={siteConfig.links.github}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -89,7 +64,7 @@ export function ContactBlock() {
                 )}
                 {siteConfig.links.linkedin && (
                   <a
-                    className="inline-flex items-center gap-2 text-dark-muted hover:text-dark-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg rounded-[4px] px-2 py-1"
+                    className="inline-flex items-center gap-2 text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2 py-1"
                     href={siteConfig.links.linkedin}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -108,9 +83,9 @@ export function ContactBlock() {
               </div>
             </address>
 
-            <div className="mt-8 pt-8 border-t border-dark-muted/30">
+            <div className="mt-8 pt-8 border-t border-rule">
               <Link
-                className="inline-flex items-center gap-2 border border-dark-muted text-dark-ink hover:bg-dark-muted/20 px-4 py-2 rounded-[4px] font-medium transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg"
+                className="inline-flex items-center gap-2 border border-rule text-ink hover:bg-muted-bg px-4 py-2 rounded-[4px] font-medium transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 href="/cv"
               >
                 <svg
@@ -132,11 +107,13 @@ export function ContactBlock() {
             </div>
           </div>
 
-          <div className="hidden lg:block relative">
-            <Placeholder
-              className="aspect-square max-w-[300px] mx-auto"
-              label="Contact visual"
-            />
+          <div className="hidden lg:block">
+            <div className="aspect-square rounded-[12px] overflow-hidden bg-muted-bg border border-muted-border max-w-[300px] mx-auto">
+              <Placeholder
+                className="w-full h-full m-0 rounded-none border-none"
+                label="Contact visual"
+              />
+            </div>
           </div>
         </div>
       </div>

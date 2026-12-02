@@ -7,37 +7,37 @@ import clsx from "clsx";
 
 import { siteConfig } from "@/content/site";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { Button } from "@/components/ui/Button";
+import { LinkActionButton } from "@/components/ui/ActionButton";
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-rule bg-bg/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full border-b border-[rgb(202,211,220)] bg-white">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-16"
+        className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <div className="flex items-center gap-4">
           <Link
             aria-label="Jobayer Uddin - Home"
-            className="text-xl font-semibold text-ink hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2"
+            className="text-xl font-display font-semibold text-ink hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2"
             href="/"
           >
             Jobayer
           </Link>
 
-          <ul className="hidden lg:flex gap-1" role="menubar">
+          <ul className="hidden lg:flex gap-[48px]" role="menubar">
             {siteConfig.navItems.map((item) => (
               <li key={item.href} role="none">
                 <Link
                   aria-current={pathname === item.href ? "page" : undefined}
                   className={clsx(
-                    "px-3 py-2 text-sm font-medium rounded-[4px] transition-colors duration-220 ease-[cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                    "px-3 py-2 text-sm font-medium transition-colors duration-220 ease-[cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                     pathname === item.href
-                      ? "text-accent bg-rule/30"
-                      : "text-ink-muted hover:text-ink hover:bg-rule/20",
+                      ? "text-accent"
+                      : "text-ink-muted hover:text-ink",
                   )}
                   href={item.href}
                   role="menuitem"
@@ -50,27 +50,23 @@ export function SiteHeader() {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
-          <Link
-            className="touch-target px-4 py-2 text-sm font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px]"
-            href="/cv"
-          >
-            View CV
-          </Link>
-          <Link
-            className="touch-target px-4 py-2 text-sm font-medium bg-accent text-on-accent hover:opacity-90 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px]"
+          <LinkActionButton
+            withStars
+            className="min-w-0"
             href="/contact"
+            size="small"
+            variant="primary"
           >
-            Contact
-          </Link>
+            Get in touch
+          </LinkActionButton>
         </div>
 
         <div className="lg:hidden flex items-center gap-2">
-          <Button
+          <button
             aria-controls="mobile-nav"
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            className="p-2"
-            variant="text"
+            className="p-2 text-ink hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <svg
@@ -96,7 +92,7 @@ export function SiteHeader() {
                 />
               )}
             </svg>
-          </Button>
+          </button>
         </div>
       </nav>
 

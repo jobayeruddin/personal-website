@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { Providers } from "@/app/providers";
-import { fontSans, fontMono } from "@/config/fonts";
+import { fontDisplay, fontBody } from "@/config/fonts";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F1F4F2" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
     { media: "(prefers-color-scheme: dark)", color: "#0A1F2A" },
   ],
 };
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html className={`${fontSans.variable} ${fontMono.variable}`} lang="en">
+    <html className={`${fontDisplay.variable} ${fontBody.variable}`} lang="en">
       <head />
       <body className="min-h-screen bg-bg text-ink antialiased">
         <a

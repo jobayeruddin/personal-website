@@ -1,6 +1,7 @@
 export interface Project {
   slug: string;
   name: string;
+  category: string;
   published: boolean;
   featured: boolean;
   isClientWork: boolean | null;
@@ -11,6 +12,7 @@ export interface Project {
   teamContext: string;
   stack: string[];
   visual: { src: string; alt: string; width: number; height: number } | null;
+  placeholderSrc?: string;
   links: { demo: string | null; repo: string | null };
   caseStudy: {
     problem: string;
@@ -73,4 +75,65 @@ export interface CVContent {
     year: string;
   }>;
   needsOwnerReview?: boolean;
+}
+
+export interface Service {
+  title: string;
+  description: string;
+  icon?: string;
+  needsOwnerReview?: boolean;
+}
+
+export interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  avatar?: string;
+  needsOwnerReview?: boolean;
+}
+
+export interface Certificate {
+  name: string;
+  issuer: string;
+  year: string;
+  credentialId?: string;
+  verifyUrl?: string;
+  needsOwnerReview?: boolean;
+}
+
+export interface LanguageSkill {
+  name: string;
+  proficiency: string;
+  flag?: string;
+  needsOwnerReview?: boolean;
+}
+
+export interface Interest {
+  name: string;
+  icon?: string;
+}
+
+export interface WhatStandsOutItem {
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+export interface ProcessStepDetailed {
+  step: number;
+  title: string;
+  description: string;
+  dialogue?: {
+    persona: string;
+    quote: string;
+    response: string;
+  };
+}
+
+export interface Product {
+  name: string;
+  description: string;
+  status: "coming-soon" | "live" | "beta";
+  href?: string;
 }

@@ -1,33 +1,29 @@
-import { type HTMLAttributes, forwardRef } from "react";
+"use client";
+
+import { forwardRef, type ImgHTMLAttributes } from "react";
 import clsx from "clsx";
 
-interface PlaceholderProps extends HTMLAttributes<HTMLDivElement> {
-  label?: string;
+interface PlaceholderProps extends ImgHTMLAttributes<HTMLImageElement> {
+  label: string;
+  _aspectRatio?: string;
 }
 
-export const Placeholder = forwardRef<HTMLDivElement, PlaceholderProps>(
-  ({ className, label, children, ...props }, ref) => {
-    const isDev = process.env.NODE_ENV === "development";
-
-    if (!isDev && !children) {
-      return null;
-    }
+export const Placeholder = forwardRef<HTMLImageElement, PlaceholderProps>(
+  ({ className, label, _aspectRatio, src, ...props }, ref) => {
+    const finalSrc =
+      src || `https://picsum.photos/seed/${encodeURIComponent(label)}/800/800`;
 
     return (
-      <div
+      <img
         ref={ref}
-        className={clsx(
-          "border-2 border-dashed border-rule/50 bg-rule/10 rounded-[8px] min-h-[120px] flex items-center justify-center p-4",
-          className,
-        )}
+        alt={`Placeholder: ${label}`}
+        className={clsx("w-full h-full object-cover", className)}
+        height={800}
+        loading="lazy"
+        src={finalSrc}
+        width={800}
         {...props}
-      >
-        {children || (
-          <span className="text-ink-muted text-sm font-mono">
-            {label || "Placeholder"}
-          </span>
-        )}
-      </div>
+      />
     );
   },
 );

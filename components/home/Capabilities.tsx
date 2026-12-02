@@ -1,50 +1,63 @@
 import { capabilities } from "@/content/capabilities";
-import { Tag } from "@/components/ui/Tag";
 
 export function Capabilities() {
   return (
     <section
       aria-labelledby="capabilities-heading"
-      className="w-full py-24 px-5 sm:px-8 lg:px-16"
+      className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
         <header className="mb-12 max-w-[65ch]">
           <h2
-            className="text-[clamp(1.875rem,1.4rem+2vw,3rem)] leading-[1.1] font-[600] font-serif tracking-tight text-ink mb-4"
+            className="font-display font-semibold leading-[1.1] tracking-tight text-ink text-[clamp(1.875rem,1.4rem+2vw,3rem)] mb-4"
             id="capabilities-heading"
           >
-            Capabilities
+            Areas of my expertise
           </h2>
-          <p className="text-ink-muted leading-[1.6]">
-            Grouped by outcome. No skill bars, no percentages — just what I can
-            deliver.
+          <p className="text-ink-muted leading-[1.6] text-lg">
+            I blend technical depth with product thinking to create high-impact
+            digital products.
           </p>
         </header>
 
-        <dl className="space-y-10 lg:space-y-12 max-w-[1200px]">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((group) => (
-            <div
+            <article
               key={group.group}
-              className="border-t border-rule pt-8 lg:pt-10 first:border-0 first:pt-0"
+              className="bg-bg border border-rule rounded-[12px] p-6 lg:p-8 hover:border-accent/30 transition-colors duration-220"
             >
-              <dt className="text-[clamp(1.375rem,1.2rem+0.8vw,1.75rem)] leading-[1.2] font-[600] font-serif text-ink mb-4 flex items-center gap-3">
+              <h3 className="font-display font-semibold text-ink mb-4 text-xl">
                 {group.group}
-                {group.needsOwnerReview && (
-                  <span className="text-xs text-accent/70 font-mono ml-auto">
-                    [needs owner review]
-                  </span>
-                )}
-              </dt>
-              <dd className="flex flex-wrap gap-3">
+              </h3>
+              <ul className="space-y-2">
                 {group.items.map((item) => (
-                  <Tag key={item} className="text-sm" variant="default">
-                    {item}
-                  </Tag>
+                  <li key={item} className="flex items-start gap-3">
+                    <svg
+                      aria-hidden="true"
+                      className="flex-shrink-0 w-5 h-5 text-accent mt-0.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M5 13l4 4L19 7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                      />
+                    </svg>
+                    <span className="text-ink-muted leading-[1.5]">{item}</span>
+                  </li>
                 ))}
-              </dd>
-            </div>
+              </ul>
+              {group.needsOwnerReview && (
+                <span className="inline-block mt-4 text-xs text-accent/70 font-mono">
+                  [needs owner review]
+                </span>
+              )}
+            </article>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

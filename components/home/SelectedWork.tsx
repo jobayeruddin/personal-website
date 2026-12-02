@@ -19,12 +19,12 @@ export function SelectedWork() {
   return (
     <section
       aria-labelledby="selected-work-heading"
-      className="w-full py-24 px-5 sm:px-8 lg:px-16"
+      className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
         <header className="mb-12">
           <h2
-            className="text-[clamp(1.875rem,1.4rem+2vw,3rem)] leading-[1.1] font-[600] font-serif tracking-tight text-ink"
+            className="font-display font-semibold leading-[1.1] tracking-tight text-ink text-[clamp(1.875rem,1.4rem+2vw,3rem)]"
             id="selected-work-heading"
           >
             Selected work
@@ -38,9 +38,8 @@ export function SelectedWork() {
                 className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[8px]"
                 href={`/work/${project.slug}`}
               >
-                <div className="relative aspect-[4/3] mb-4 overflow-hidden rounded-[8px] bg-surface border border-rule">
+                <div className="relative aspect-[4/3] mb-4 overflow-hidden rounded-[8px] bg-muted-bg border border-muted-border">
                   {project.visual ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       alt={project.visual.alt}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -57,7 +56,11 @@ export function SelectedWork() {
                   )}
                 </div>
 
-                <h3 className="text-[clamp(1.375rem,1.2rem+0.8vw,1.75rem)] leading-[1.2] font-[600] font-serif text-ink mb-2 group-hover:text-accent transition-colors duration-220">
+                <p className="text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">
+                  {project.category}
+                </p>
+
+                <h3 className="font-display font-semibold leading-[1.2] text-ink mb-2 group-hover:text-accent transition-colors duration-220 text-[clamp(1.375rem,1.2rem+0.8vw,1.75rem)]">
                   {project.name}
                 </h3>
                 <p className="text-ink-muted text-sm leading-[1.5] mb-3 line-clamp-2">

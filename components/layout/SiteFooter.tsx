@@ -1,82 +1,147 @@
-import Link from "next/link";
-
 import { siteConfig } from "@/content/site";
+
+const socialIcons = [
+  {
+    name: "GitHub",
+    href: "https://github.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 012.496-.336 9.554 9.554 0 012.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z" />
+      </svg>
+    ),
+  },
+  {
+    name: "LinkedIn",
+    href: "https://linkedin.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Twitter / X",
+    href: "https://x.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.124H15.3a13.244 13.244 0 0 1-3.429 2.24 6.8 6.8 0 0 0 1.617-7.168 6.54 6.54 0 0 0-9.904 3.43 19.56 19.56 0 0 1-14.03-7.182 6.528 6.528 0 0 0 2.438 12.336 6.47 6.47 0 0 1-2.956-1.1 18.38 18.38 0 0 0 10.28 3.02 6.8 6.8 0 0 1-5.31-1.69 6.46 6.46 0 0 0 2.53 5.06 12.97 12.97 0 0 1-8.05 2.78 6.32 6.32 0 0 0 7.25 2.2 13.08 13.08 0 0 1-10.03-9.1 6.6 6.6 0 0 0 11.26 0c5.36-2.84 8.9-8.62 8.9-14.88 0-.23 0-.46-.01-.69.6-.43 1.13-1 1.58-1.72" />
+      </svg>
+    ),
+  },
+  {
+    name: "Dribbble",
+    href: "https://dribbble.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M12 24C5.37 24 0 18.63 0 12S5.37 0 12 0s12 5.37 12 12-5.37 12-12 12zm10.175-11.216a19.19 19.19 0 0 1-1.588 5.128A20.08 20.08 0 0 1 12 22.226a20.1 20.1 0 0 1-8.6-2.357 19.15 19.15 0 0 1-1.6-5.18c0-.118.008-.236.008-.354a19.2 19.2 0 0 1 1.6-5.128 20.07 20.07 0 0 1 8.57-2.357 20.06 20.06 0 0 1 8.587 2.358 19.2 19.2 0 0 1 1.587 5.18c0 .118-.008.236-.008.354zm-9.89-1.733a13.02 13.02 0 0 0-.94-4.02A13.02 13.02 0 0 0 12 1.79a13.02 13.02 0 0 0 8.618 2.47 13.02 13.02 0 0 0 .956 4.027 13.02 13.02 0 0 0-.94 4.02 13.02 13.02 0 0 0-8.63 2.47 13.02 13.02 0 0 0-.97-4.028zm4.944-1.293a7.55 7.55 0 0 1 1.168 3.736 7.55 7.55 0 0 1-1.16 3.774 7.54 7.54 0 0 1-3.79 1.15 7.54 7.54 0 0 1-3.756-1.16 7.54 7.54 0 0 1-1.16-3.77 7.55 7.55 0 0 1 1.17-3.74 7.55 7.55 0 0 1 3.78-1.15 7.55 7.55 0 0 1 3.78 1.18zm-6.114 7.053a1.625 1.625 0 1 1 0-3.25 1.625 1.625 0 0 1 0 3.25zm8.155 0a1.625 1.625 0 1 1 0-3.25 1.625 1.625 0 0 1 0 3.25zm-4.05-6.1a1.625 1.625 0 1 1 0-3.25 1.625 1.625 0 0 1 0 3.25z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    href: "https://instagram.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.335.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.335 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C18.331 23.986 18.74 24 12 24c-3.259 0-3.668-.014-4.948-.072-4.354-.2-6.78-2.618-6.98-6.98-.057-1.267-.07-1.655-.07-4.958 0-3.259.013-3.667.07-4.948.201-4.358 2.618-6.78 6.98-6.98 1.281-.058 1.688-.072 4.96-.072 3.258 0 3.668.014 4.948.072 4.354.201 6.78 2.618 6.98 6.98.058 1.267.07 1.655.07 4.958 0 3.259-.013 3.667-.07 4.948-.199 4.355-2.618 6.78-6.98 6.98-1.281.058-1.689.072-4.96.072z" />
+        <path d="M16.285 7.715a3.42 3.42 0 1 1 0 6.84 3.42 3.42 0 0 1 0-6.84zm0 1.113a2.307 2.307 0 1 1 0 4.614 2.307 2.307 0 0 1 0-4.614z" />
+        <circle cx="17.5" cy="6.5" r="1.1" />
+      </svg>
+    ),
+  },
+  {
+    name: "Medium",
+    href: "https://medium.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M21.545 2.236H2.455C1.384 2.236.53 3.09.53 4.16v15.68c0 1.07.854 1.924 1.925 1.924h19.09c1.07 0 1.925-.854 1.925-1.924V4.16c0-1.07-.855-1.924-1.925-1.924zm-1.248 17.492H3.703V4.16h16.594v15.568zm-7.284-12.403v2.252c0 .741-.192 1.483-.575 2.226-.384.742-.923 1.189-1.617 1.342v1.984h-1.842v-3.969h1.532c.61 0 1.031.384 1.177 1.152h.264c0-.801-.192-1.603-.576-2.405-.384-.802-.955-1.338-1.666-1.338-.742 0-1.267.417-1.479 1.249H8.49c.211-.869.71-1.383 1.533-1.383.695 0 1.248.384 1.617 1.152V4.05c0-.61-.192-1.22-.575-1.829-.384-.61-.917-.917-1.601-.917-.71 0-1.248.307-1.617.917l-.289.033zm2.184 4.353c.767 0 1.378.307 1.829.921.451.614.677 1.397.677 2.352 0 1.03-.226 1.801-.677 2.352-.451.551-1.062.826-1.829.826-.695 0-1.293-.275-1.761-.826-.469-.551-.703-1.323-.703-2.353 0-1.029.234-1.8 0.703-2.353.469-.55 1.067-.825 1.761-.825zm4.463 4.807v2.252c0 .741-.192 1.483-.576 2.225-.384.742-.923 1.189-1.617 1.342v1.984h-1.842v-3.969h1.532c.61 0 1.031.384 1.176 1.152h.264c0-.801-.192-1.603-.576-2.405-.384-.802-.955-1.338-1.666-1.338-.742 0-1.267.417-1.478 1.249h1.758c.21-.87.71-1.383 1.533-1.383.695 0 1.248.384 1.617 1.152v1.603c0 .61-.192 1.22-.575 1.829-.384.61-.917.917-1.601.917-.71 0-1.248-.307-1.617-.917l-.289-.033zm2.184 4.353c.768 0 1.378.307 1.829.921.45.614.677 1.397.677 2.352 0 1.03-.227 1.801-.677 2.352-.45.551-1.061.826-1.829.826-.696 0-1.293-.275-1.76-.826-.469-.55-.703-1.322-.703-2.353 0-1.03.234-1.8 0.703-2.353.468-.55 1.067-.825 1.76-.825z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Behance",
+    href: "https://behance.net",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M21.545 2.236H2.455C1.384 2.236.53 3.09.53 4.16v15.68c0 1.07.854 1.924 1.925 1.924h19.09c1.07 0 1.925-.854 1.925-1.924V4.16c0-1.07-.855-1.924-1.925-1.924zm-11.293 8.32c-.906 0-1.678-.385-2.316-1.154-.638-.77-.956-1.794-.956-3.073 0-1.52.353-2.737 1.06-3.65.706-.913 1.66-1.369 2.862-1.369 1.145 0 2.045.455 2.699 1.364.655.91.982 2.126.982 3.65 0 1.28-.327 2.306-.982 3.076-.655.77-1.554 1.154-2.699 1.154zm5.744 0c-.905 0-1.677-.385-2.316-1.154-.637-.77-.955-1.794-.955-3.073 0-1.52.353-2.737 1.06-3.65.706-.913 1.66-1.369 2.862-1.369 1.146 0 2.045.455 2.699 1.364.655.91.983 2.126.983 3.65 0 1.28-.328 2.306-.983 3.076-.655.77-1.554 1.154-2.699 1.154zM2.85 4.751v14.498h1.947V4.751h-1.947zm2.298 12.833c0 1.28.327 2.306.982 3.076.655.77 1.555 1.154 2.699 1.154 1.145 0 2.045-.455 2.699-1.364.655-.91.982-2.126.982-3.65 0-1.28-.327-2.306-.982-3.076-.655-.77-1.554-1.154-2.699-1.154-1.145 0-2.045.455-2.699 1.364-.655.91-.983 2.126-.983 3.65zM19.786 7.304c-.905 0-1.677-.385-2.315-1.154-.638-.77-.956-1.794-.956-3.073 0-1.52.353-2.737 1.06-3.65.706-.913 1.66-1.369 2.861-1.369 1.146 0 2.045.455 2.699 1.364.655.91.982 2.126.982 3.65 0 1.28-.328 2.306-.982 3.076-.655.77-1.554 1.154-2.699 1.154z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Buy Me a Coffee",
+    href: "https://buymeacoffee.com",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path d="M19.78 11.55c0 .24-.19.44-.43.44-.18 0-.35-.09-.45-.23l-2.39-3.58H12.2c-.18 0-.35-.09-.45-.23-.1-.14-.16-.31-.16-.49v-2.09c0-.27.22-.49.49-.49h5.07l2.14 3.2c.21.32.06.73-.34.73H9.14c-.43 0-.78-.35-.78-.78v-4.02c0-.44.35-.79.78-.79h8.59c.17 0 .33.08.44.21l1.75 2.63c.21.31.53.5.88.5.14 0 .28-.03.41-.09v1.98c0 .1-.05.2-.13.26l-3.08 4.61c-.15.22-.45.36-.7.36zm-11.55-.31h.05c.44 0 .79-.36.79-.8V5.72c0-.43-.35-.79-.79-.79H3.56c-.43 0-.78.35-.78.78v4.74c0 .44.35.79.78.79z" />
+      </svg>
+    ),
+  },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-rule bg-bg" role="contentinfo">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          <div>
-            <p className="font-semibold text-ink mb-4">Jobayer Uddin</p>
-            <p className="text-ink-muted text-sm leading-relaxed max-w-xs">
-              Product-minded software engineer. I build useful software from
-              early ideas to working products.
-            </p>
-          </div>
-
-          <nav aria-label="Footer navigation">
-            <h3 className="font-medium text-ink mb-4">Navigate</h3>
-            <ul className="space-y-2 text-sm">
-              {siteConfig.navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    className="text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] inline-block py-1"
-                    href={item.href}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h3 className="font-medium text-ink mb-4">Connect</h3>
-            <address className="not-italic space-y-2 text-sm">
-              <a
-                className="block text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] inline-block py-1"
-                href={siteConfig.email}
-              >
-                {siteConfig.email}
-              </a>
-              {siteConfig.links.github && (
-                <a
-                  className="block text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] inline-block py-1"
-                  href={siteConfig.links.github}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  GitHub
-                </a>
-              )}
-              {siteConfig.links.linkedin && (
-                <a
-                  className="block text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] inline-block py-1"
-                  href={siteConfig.links.linkedin}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  LinkedIn
-                </a>
-              )}
-              <Link
-                className="block text-ink-muted hover:text-accent transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] inline-block py-1"
-                href="/cv"
-              >
-                View CV
-              </Link>
-            </address>
-          </div>
+    <footer
+      className="border-t border-[rgb(202,211,220)] bg-white"
+      role="contentinfo"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-4 gap-8 lg:gap-12 mb-12">
+          {socialIcons.map((social) => (
+            <a
+              key={social.name}
+              aria-label={social.name}
+              className="flex items-center justify-center w-12 h-12 rounded-[12px] border border-[rgb(202,211,220)] bg-white text-ink opacity-40 hover:opacity-100 hover:border-rule hover:bg-rule transition-all duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              href={social.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {social.icon}
+            </a>
+          ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-rule flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-ink-muted text-sm">
-            &copy; {new Date().getFullYear()} Jobayer Uddin. All rights
-            reserved.
-          </p>
-          <p className="text-ink-muted text-sm">
-            Built with Next.js and CSS variables.
+        <div className="border-t border-[rgb(202,211,220)] pt-8">
+          <p className="text-center text-[rgb(117,117,117)] text-sm">
+            &copy; {new Date().getFullYear()} {siteConfig.copyright}
           </p>
         </div>
       </div>
