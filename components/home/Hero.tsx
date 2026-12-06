@@ -73,7 +73,7 @@ export function Hero() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={200}>
+            {/* <ScrollReveal delay={200}>
               <div className="flex flex-wrap items-center gap-4 text-sm text-meta pt-4 border-t border-[rgb(202,211,220)]">
                 <span className="flex items-center gap-1.5">
                   <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -109,23 +109,26 @@ export function Hero() {
                   <span>{siteConfig.location}</span>
                 </span>
               </div>
-            </ScrollReveal>
+            </ScrollReveal> */}
           </div>
 
-          <div className="hidden lg:block relative w-full max-w-[389px]">
-            <div className="relative aspect-square rounded-[40px] overflow-hidden bg-muted-bg border border-muted-border">
+          <div className=" relative w-full lg:max-w-76  flex flex-col gap-6 lg:gap-8 items-center justify-center">
+            <div className="block relative aspect-square rounded-xl overflow-hidden bg-muted-bg border border-muted-border">
               {mounted && (
-                <div className="absolute inset-0 flex items-center justify-center p-4">
+                <div className=" inset-0 p-4 aspect-square">
+                  <div className="w-full h-full relative rounded-[22px] overflow-hidden">
+
                   <Placeholder
-                    className="w-full h-full rounded-[32px] m-0 border-none"
+                    className="object-cover object-[30%_30%] scale-180 w-full h-full m-0 border-none "
                     label="Hero app preview"
-                    src="https://picsum.photos/seed/hero-app-preview/600/600"
+                    src="/images/dp_image.jpeg"
                   />
+                  </div>
                 </div>
               )}
 
               {/* Project preview cards overlay */}
-              <StaggeredReveal
+              {/* <StaggeredReveal
                 className="absolute inset-0 p-4 pointer-events-none"
                 stagger={100}
               >
@@ -170,25 +173,19 @@ export function Hero() {
                     </div>
                   </a>
                 ))}
-              </StaggeredReveal>
+              </StaggeredReveal> */}
             </div>
 
             {/* Location tag */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
+            <div className="">
               <div className="flex items-center gap-8 px-6 py-2 bg-white border border-[rgb(202,211,220)] rounded-full shadow-lg">
                 <span className="flex items-center gap-2">
-                  <span aria-hidden="true" className="flex h-4 w-4">
-                    <svg
-                      className="w-4 h-4 text-ink"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M10 2a6 6 0 00-6 6c0 5.222 6 12 6 12s6-6.778 6-12a6 6 0 00-6-6z" />
-                      <path d="M10 6a2 2 0 110 4 2 2 0 010-4z" />
-                    </svg>
+                  <span aria-hidden="true" className="relative flex h-2 w-2">
+                    <span className="absolute inset-0 rounded-full bg-green-500 animate-pulse" />
+                    <span className="absolute inset-0 rounded-full bg-green-500 opacity-75" />
                   </span>
                   <span className="text-sm font-medium text-meta">
-                    Dhaka, Bangladesh
+                    Available for remote work and freelance opportunities
                   </span>
                 </span>
               </div>
