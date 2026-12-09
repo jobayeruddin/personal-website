@@ -61,23 +61,23 @@ export default function AboutPage() {
 
               {/* Right side - portrait/workspace */}
               <div className="hidden lg:block w-full lg:w-[380px] order-1 lg:order-2">
-                <div className="relative aspect-square rounded-[56px] overflow-hidden bg-muted-bg border border-muted-border">
+                <div className="relative aspect-square rounded-[56px] overflow-hidden ">
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <Placeholder
+                    {/* <Placeholder
                       className="w-full h-full rounded-[48px] m-0 border-none"
                       label="About portrait"
                       src="https://picsum.photos/seed/about-portrait/600/600"
-                    />
+                    /> */}
                   </div>
 
                   {/* Spinning ring decoration */}
-                  <div
+                  {/* <div
                     aria-hidden="true"
                     className="absolute top-[50px] right-[50px] w-12 h-12 rounded-full border-4 border-white/30 border-t-ink animate-spin"
-                  />
+                  /> */}
 
                   {/* Language tags overlay */}
-                  <div className="absolute bottom-[27px] left-[44px] flex items-center gap-12 px-4 py-3 bg-black backdrop-blur-md rounded-[28px] border border-white/20">
+                  {/* <div className="absolute bottom-[27px] left-[44px] flex items-center gap-12 px-4 py-3 bg-black backdrop-blur-md rounded-[28px] border border-white/20">
                     <span className="flex items-center gap-2 text-white">
                       <span className="text-xl">{languages[0]?.flag}</span>
                       <span className="text-sm font-medium">
@@ -90,13 +90,13 @@ export default function AboutPage() {
                         {languages[1]?.name}
                       </span>
                     </span>
-                  </div>
+                  </div> */}
 
                   {/* Green status dot */}
-                  <div
+                  {/* <div
                     aria-hidden="true"
                     className="absolute bottom-[70px] left-[286px] w-6 h-6 rounded-full bg-green-500 border-4 border-green-500/20"
-                  />
+                  /> */}
                 </div>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function AboutPage() {
             </div>
 
             {/* Languages */}
-            <div className="mt-16 lg:mt-24">
+            {/* <div className="mt-16 lg:mt-24">
               <h2 className="font-display font-semibold text-ink mb-8 text-[clamp(24px,1.4rem+1vw,32px)]">
                 No matter what language it is — I speak it!
               </h2>
@@ -216,10 +216,10 @@ export default function AboutPage() {
                   </article>
                 ))}
               </div>
-            </div>
+            </div> */}
 
             {/* Interests */}
-            <div className="mt-16 lg:mt-24">
+            {/* <div className="mt-16 lg:mt-24">
               <h2 className="font-display font-semibold text-ink mb-8 text-[clamp(24px,1.4rem+1vw,32px)]">
                 Personal interests
               </h2>
@@ -233,10 +233,10 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
 
             {/* CTA */}
-            <div className="mt-16 lg:mt-24 pt-8 border-t border-[rgb(202,211,220)] text-center lg:text-left">
+            {/* <div className="mt-16 lg:mt-24 pt-8 border-t border-[rgb(202,211,220)] text-center lg:text-left">
               <h3 className="font-display font-semibold text-ink mb-4 text-xl">
                 See my work in action
               </h3>
@@ -260,10 +260,10 @@ export default function AboutPage() {
                   />
                 </svg>
               </Link>
-            </div>
+            </div> */}
 
             {/* Certificates */}
-            <div className="mt-16 lg:mt-24">
+            {/* <div className="mt-16 lg:mt-24">
               <h2 className="font-display font-semibold text-ink mb-8 text-[clamp(24px,1.4rem+1vw,32px)]">
                 Certificates
               </h2>
@@ -283,10 +283,10 @@ export default function AboutPage() {
                   </ScrollReveal>
                 ))}
               </StaggeredReveal>
-            </div>
+            </div> */}
 
             {/* Testimonials */}
-            <div className="mt-16 lg:mt-24">
+            {/* <div className="mt-16 lg:mt-24">
               <h2 className="font-display font-semibold text-ink mb-8 text-[clamp(24px,1.4rem+1vw,32px)]">
                 Feedback
               </h2>
@@ -325,7 +325,7 @@ export default function AboutPage() {
                   </article>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
         </section>
       </main>

@@ -21,10 +21,10 @@ export default function HomePage() {
         <AboutPanel />
         <Expertise />
         <Statement />
-        <CertificatesSection />
-        <SkillsSection />
-        <FeedbackSection />
-        <LogoStrip />
+        {/* <CertificatesSection /> */}
+        {/* <SkillsSection /> */}
+        {/* <FeedbackSection /> */}
+        {/* <LogoStrip /> */}
         <ContactPanel />
       </main>
       <SiteFooter />

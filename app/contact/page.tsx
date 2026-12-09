@@ -112,14 +112,14 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="hidden lg:block">
+              {/* <div className="hidden lg:block">
                 <div className="aspect-square rounded-[12px] overflow-hidden bg-muted-bg border border-muted-border max-w-[300px] mx-auto">
                   <Placeholder
                     className="w-full h-full m-0 rounded-none border-none"
                     label="Contact visual"
                   />
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>

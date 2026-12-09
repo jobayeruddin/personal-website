@@ -47,7 +47,7 @@ export default function RootLayout({
         <Providers>
           <div className="flex flex-col min-h-screen">
             <header>{/* SiteHeader will be rendered in pages */}</header>
-            <main className="flex-grow" id="main-content">
+            <main className="grow" id="main-content">
               {children}
             </main>
             <footer>{/* SiteFooter will be rendered in pages */}</footer>

@@ -199,7 +199,7 @@ export default function CVPage() {
 
             <div className="mt-12 pt-8 border-t border-rule flex flex-col sm:flex-row gap-4">
               <Link
-                className="inline-flex items-center gap-2 bg-accent text-on-accent hover:opacity-90 px-4 py-2 rounded-[4px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                className="block items-center gap-2 bg-accent text-on-accent hover:opacity-90 px-4 py-2 rounded-[4px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg "
                 href="/contact"
               >
                 Get in touch

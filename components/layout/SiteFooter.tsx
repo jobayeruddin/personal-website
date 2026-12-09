@@ -120,11 +120,11 @@ const socialIcons = [
 export function SiteFooter() {
   return (
     <footer
-      className="border-t border-[rgb(202,211,220)] bg-white"
+      // className="border-t border-[rgb(202,211,220)] bg-white"
       role="contentinfo"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-4 gap-8 lg:gap-12 mb-12">
+        {/* <div className="grid grid-cols-4 gap-8 lg:gap-12 mb-12">
           {socialIcons.map((social) => (
             <a
               key={social.name}
@@ -137,7 +137,7 @@ export function SiteFooter() {
               {social.icon}
             </a>
           ))}
-        </div>
+        </div> */}
 
         <div className="border-t border-[rgb(202,211,220)] pt-8">
           <p className="text-center text-[rgb(117,117,117)] text-sm">

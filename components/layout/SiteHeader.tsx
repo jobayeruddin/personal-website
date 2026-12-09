@@ -54,7 +54,7 @@ export function SiteHeader() {
             withStars
             className="min-w-0"
             href="/contact"
-            size="small"
+            size="large"
             variant="primary"
           >
             Get in touch

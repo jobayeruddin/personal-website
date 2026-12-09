@@ -201,7 +201,7 @@ export const LinkActionButton = forwardRef<
     const padding = isLarge ? "0 40px" : "0 24px";
 
     const baseStyles = `
-      inline-flex items-center justify-center gap-8 font-medium transition-all duration-220 ease-[cubic-bezier(0.2,0.8,0.2,1)]
+      inline-flex px-4 items-center justify-center gap-8 font-medium transition-all duration-220 ease-[cubic-bezier(0.2,0.8,0.2,1)]
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg
       disabled:opacity-50 disabled:pointer-events-none touch-target relative overflow-hidden
       min-h-[${height}px] min-w-[${height}px] rounded-[${radius}px] ${padding}
