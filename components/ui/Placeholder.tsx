@@ -24,7 +24,7 @@ type PlaceholderVariant =
 
 interface PlaceholderProps {
   label: string;
-  src?: string;
+  src?: string ;
   className?: string;
   _aspectRatio?: string;
   variant?: PlaceholderVariant;

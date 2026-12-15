@@ -39,7 +39,7 @@ export function ProjectCard({ project, size = "default" }: ProjectCardProps) {
             <Placeholder
               className="w-full h-full m-0 rounded-none border-none"
               label={project.name}
-              src={project.placeholderSrc}
+              // src={project.placeholderSrc}
               
             />
           )}
