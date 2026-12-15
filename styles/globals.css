@@ -5,6 +5,7 @@
   --font-sans: var(--font-body), sans-serif;
   --font-display: var(--font-display), sans-serif;
   --font-mono: var(--font-mono), monospace;
+  --font-funky: var(--font-funky), sans-serif;
 
   /* Colors - ngulak.com exact */
   --color-bg: #FFFFFF;
@@ -244,4 +245,59 @@
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+/* Text Placeholder Animations */
+@keyframes placeholder-letter-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes placeholder-caption-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.placeholder-text-word {
+  font-family: var(--font-funky);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.placeholder-letter {
+  display: inline-block;
+  animation: placeholder-letter-bob 2.4s ease-in-out infinite;
+  will-change: transform;
+  transition: color 150ms ease;
+}
+
+.placeholder-letter:hover {
+  color: var(--color-accent);
+}
+
+.placeholder-caption {
+  animation: placeholder-caption-float 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-letter,
+  .placeholder-caption {
+    animation: none !important;
+  }
+  .placeholder-letter {
+    transform: none !important;
+  }
 }

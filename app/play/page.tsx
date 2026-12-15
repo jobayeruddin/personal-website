@@ -19,9 +19,7 @@ export default function PlayPage() {
             </p>
             <div className="space-y-6 max-w-md mx-auto">
               <p className="text-ink-muted leading-[1.6]">
-                The game &ldquo;Build the Product&rdquo; is coming soon.
-                It&apos;ll be a small puzzle where you connect Interface, API,
-                Data, and AI to make software work.
+                Something exciting is coming soon. In the meantime, you can explore my work or check out some of my placeholder experiments.
               </p>
               <Link
                 className="inline-flex items-center justify-center gap-2 bg-accent text-on-accent hover:opacity-90 active:opacity-70 px-6 py-3 rounded-[4px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-220 w-full"

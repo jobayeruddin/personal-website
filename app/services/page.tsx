@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { services } from "@/content/services";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { siteConfig } from "@/content/site";
 
 const serviceIcons = [
   <svg
@@ -183,9 +184,9 @@ export default function ServicesPage() {
               </p>
               <Link
                 className="inline-flex items-center gap-2 text-accent hover:underline font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-[4px] px-2 py-1"
-                href={`mailto:${`your-email@example.com`}`}
+                href={`mailto:${siteConfig.email}`}
               >
-                your-email@example.com
+                {siteConfig.email}
               </Link>
             </div>
           </div>

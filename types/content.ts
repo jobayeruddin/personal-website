@@ -12,13 +12,13 @@ export interface Project {
   teamContext: string;
   stack: string[];
   visual: { src: string; alt: string; width: number; height: number } | null;
-  placeholderSrc?: string;
+  placeholderSrc?: string | null;
   links: { demo: string | null; repo: string | null };
   caseStudy: {
     problem: string;
     audience: string;
     myRole: string;
-    built: string;
+    built: string | string[];
     tradeoff: string;
     result: string;
     next: string;

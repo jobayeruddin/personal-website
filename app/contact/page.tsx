@@ -88,7 +88,7 @@ export default function ContactPage() {
                   </div>
                 </address>
 
-                <div className="mt-8 pt-8 border-t border-rule">
+                {/* <div className="mt-8 pt-8 border-t border-rule">
                   <Link
                     className="inline-flex items-center gap-2 border border-rule text-ink hover:bg-muted-bg px-4 py-2 rounded-[4px] font-medium transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                     href="/cv"
@@ -109,7 +109,7 @@ export default function ContactPage() {
                     </svg>
                     View CV
                   </Link>
-                </div>
+                </div> */}
               </div>
 
               {/* <div className="hidden lg:block">

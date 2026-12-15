@@ -1,0 +1,21 @@
+@keyframes placeholder-caption-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.placeholder-caption {
+  animation: placeholder-caption-float 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-caption {
+    animation: none;
+    opacity: 1;
+  }
+}

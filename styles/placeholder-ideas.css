@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Placeholder Ideas — Shared Base & All Variants
+   All animations use transform/opacity only. Respects prefers-reduced-motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Shared base: .thumb box, real images use object-fit: cover in parent
+   -------------------------------------------------------------------------- */
+.thumb {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Blueprint / Wireframe Card
+   -------------------------------------------------------------------------- */
+.blueprint {
+  background-color: #0b1220;
+  background-image:
+    linear-gradient(rgba(120, 160, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 160, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px dashed rgba(120, 160, 255, 0.5);
+}
+
+/* corner crosshairs */
+.blueprint::before,
+.blueprint::after {
+  content: "+";
+  position: absolute;
+  font: 16px/1 ui-monospace, monospace;
+  color: rgba(120, 160, 255, 0.7);
+}
+.blueprint::before { top: 8px; left: 10px; }
+.blueprint::after  { bottom: 8px; right: 10px; }
+
+.blueprint__tag {
+  font: 12px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  color: rgba(180, 200, 255, 0.85);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   2. Generated Gradient per Project
+   -------------------------------------------------------------------------- */
+.gradient {
+  background:
+    radial-gradient(at 20% 20%, hsl(var(--h) 80% 60%), transparent 60%),
+    radial-gradient(at 80% 80%, hsl(calc(var(--h) + 60) 80% 55%), transparent 60%),
+    hsl(var(--h) 40% 14%);
+}
+
+.gradient__num {
+  position: relative;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.22;
+  line-height: 1;
+  font-family: var(--font-funky), sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   3. Styled Skeleton Shimmer
+   -------------------------------------------------------------------------- */
+.skeleton {
+  background: linear-gradient(110deg, #17171c 30%, #26262e 50%, #17171c 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.skeleton__status {
+  font: 12px ui-monospace, monospace;
+  opacity: 0.6;
+  margin-top: 8px;
+  text-align: center;
+  width: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Terminal / Code Card
+   -------------------------------------------------------------------------- */
+.terminal { background: #0d1117; }
+
+.terminal__line {
+  font: 14px ui-monospace, monospace;
+  color: #7ee787;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  border-right: 2px solid #7ee787;
+}
+
+.terminal__line--typing {
+  animation:
+    type 3.5s steps(var(--chars, 18)) infinite alternate,
+    blink 0.8s steps(1) infinite;
+}
+
+@keyframes type {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal__line--typing { animation: none; width: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   5. Captions Placeholder (neutral frame + mono tag)
+   -------------------------------------------------------------------------- */
+.captions {
+  background: hsl(var(--h) 40% 14%);
+}
+
+.captions__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   6. Hover Micro-Animation (Grid Layer)
+   -------------------------------------------------------------------------- */
+.hover-grid__layer {
+  position: absolute;
+  inset: -24px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.hover-grid:hover .hover-grid__layer,
+.hover-grid:focus-within .hover-grid__layer {
+  transform: translate(12px, 12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-grid__layer { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   7. Recommended Combo (Gradient + Grid + Number + Tag + Hover)
+   -------------------------------------------------------------------------- */
+.recommended {
+  background:
+    radial-gradient(at 20% 20%, hsl(var(--h) 80% 60%), transparent 60%),
+    radial-gradient(at 80% 80%, hsl(calc(var(--h) + 60) 80% 55%), transparent 60%),
+    hsl(var(--h) 40% 14%);
+}
+
+.recommended__num {
+  position: relative;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.22;
+  line-height: 1;
+  font-family: var(--font-funky), sans-serif;
+}
+
+.recommended__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 11px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.recommended__grid {
+  position: absolute;
+  inset: -24px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.recommended:hover .recommended__grid,
+.recommended:focus-within .recommended__grid {
+  transform: translate(12px, 12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommended__grid { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility / Print
+   -------------------------------------------------------------------------- */
+@media print {
+  .thumb {
+    border: 1px solid #ccc;
+  }
+  .thumb::before,
+  .thumb::after {
+    display: none;
+  }
+}

@@ -1,8 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import fs from "node:fs";
+import path from "node:path";
 
 import { Providers } from "@/app/providers";
-import { fontDisplay, fontBody } from "@/config/fonts";
+import { fontDisplay, fontBody, fontFunky } from "@/config/fonts";
 import "@/styles/globals.css";
+import { LottieFilesProvider } from "@/components/visuals/LottieFilesProvider";
+
+function getLottieFiles(): string[] {
+  try {
+    const dir = path.join(process.cwd(), "public", "lottie");
+    return fs
+      .readdirSync(dir)
+      .filter((f: string) => f.endsWith(".json"))
+      .sort()
+      .map((f: string) => `/lottie/${f}`);
+  } catch {
+    return [];
+  }
+}
 
 export const metadata: Metadata = {
   title: {
@@ -34,8 +50,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const lottieFiles = getLottieFiles();
+
   return (
-    <html className={`${fontDisplay.variable} ${fontBody.variable}`} lang="en">
+    <html className={`${fontDisplay.variable} ${fontBody.variable} ${fontFunky.variable}`} lang="en">
       <head />
       <body className="min-h-screen bg-bg text-ink antialiased">
         <a
@@ -45,13 +63,15 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Providers>
-          <div className="flex flex-col min-h-screen">
-            <header>{/* SiteHeader will be rendered in pages */}</header>
-            <main className="grow" id="main-content">
-              {children}
-            </main>
-            <footer>{/* SiteFooter will be rendered in pages */}</footer>
-          </div>
+          <LottieFilesProvider files={lottieFiles}>
+            <div className="flex flex-col min-h-screen">
+              <header>{/* SiteHeader will be rendered in pages */}</header>
+              <main className="grow" id="main-content">
+                {children}
+              </main>
+              <footer>{/* SiteFooter will be rendered in pages */}</footer>
+            </div>
+          </LottieFilesProvider>
         </Providers>
       </body>
     </html>
