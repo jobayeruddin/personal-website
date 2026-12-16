@@ -179,15 +179,20 @@
   /* Ngulak-specific utilities */
   .hero-panel {
     background: linear-gradient(to bottom, var(--color-muted-bg), var(--color-bg));
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-xl);
     width: 100%;
-    height: var(--hero-height);
+    height: auto;
+    padding: 40px 24px;
   }
-  @media (min-width: 810px) and (max-width: 1199px) {
-    .hero-panel { padding-left: var(--container-padding-tablet); padding-right: var(--container-padding-tablet); }
+  @media (min-width: 640px) {
+    .hero-panel { padding: 48px; }
   }
-  @media (max-width: 809px) {
-    .hero-panel { border-radius: var(--radius-xl); height: auto; min-height: 500px; }
+  @media (min-width: 1024px) {
+    .hero-panel {
+      border-radius: var(--radius-2xl);
+      height: var(--hero-height);
+      padding: 0 var(--container-padding-desktop);
+    }
   }
 
   .panel-gradient {

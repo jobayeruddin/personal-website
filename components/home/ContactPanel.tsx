@@ -20,7 +20,7 @@ export function ContactPanel() {
       className="w-full py-12 lg:py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="relative rounded-[56px] bg-gradient-to-b from-[#0A1F2A] to-black p-8 lg:p-[104px] overflow-hidden">
+        <div className="relative rounded-[40px] sm:rounded-[56px] bg-gradient-to-b from-[#0A1F2A] to-black p-6 sm:p-8 lg:p-[104px] overflow-hidden">
           {/* Animated background stars */}
           <div aria-hidden="true" className="absolute inset-0">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1)_0%,transparent_70%)]" />
@@ -29,10 +29,10 @@ export function ContactPanel() {
           <div className="relative z-10 max-w-[65ch] mx-auto">
             <header className="mb-8 lg:mb-12 text-center">
               <ScrollReveal delay={0}>
-                <div className="inline-flex items-center gap-3 mb-6">
+                <div className="inline-flex flex-wrap items-center justify-center gap-3 mb-6">
                   <svg
                     aria-hidden="true"
-                    className="w-8 h-8 text-accent"
+                    className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0 text-accent"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -44,7 +44,7 @@ export function ContactPanel() {
                       strokeWidth={2}
                     />
                   </svg>
-                  <h2 className="font-display font-semibold text-white text-[clamp(36px,2rem+4vw,48px)] leading-[1.3]">
+                  <h2 className="font-display font-semibold text-white text-[32px] sm:text-[clamp(36px,2rem+4vw,48px)] leading-[1.3]">
                     Let&apos;s collaborate
                   </h2>
                 </div>
@@ -62,7 +62,7 @@ export function ContactPanel() {
                 <div className="flex-1 relative">
                   <button
                     aria-label={copied ? "Email copied" : "Copy email address"}
-                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-white/5 border border-white/30 rounded-[32px] text-white text-base font-medium hover:bg-white/10 transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                    className="w-full flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-4 bg-white/5 border border-white/30 rounded-[32px] text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-colors duration-220 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                     onClick={copyEmail}
                   >
                     <svg
@@ -85,7 +85,7 @@ export function ContactPanel() {
                         strokeWidth={2}
                       />
                     </svg>
-                    <span>{copied ? "Copied!" : siteConfig.email}</span>
+                    <span className="min-w-0 break-all">{copied ? "Copied!" : siteConfig.email}</span>
                   </button>
                 </div>
               </div>

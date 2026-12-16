@@ -12,7 +12,7 @@ export function AboutPanel() {
       className="w-full py-12 lg:py-16 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="relative flex lg:flex-row items-center gap-10 lg:gap-[104px]">
+        <div className="relative flex flex-col lg:flex-row items-center gap-10 lg:gap-12 xl:gap-[104px]">
           {/* Left side - content */}
           <div className="w-full lg:w-[520px] order-2 lg:order-1 space-y-6">
             <ScrollReveal delay={0}>

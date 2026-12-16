@@ -69,7 +69,7 @@ export function Statement() {
       <div className="mx-auto max-w-[1200px]">
         <div
           ref={containerRef}
-          className="bg-white flex flex-col items-center justify-center min-h-[80vh] px-[104px] text-center"
+          className="bg-white flex flex-col items-center justify-center min-h-[50vh] lg:min-h-[80vh] px-2 sm:px-8 lg:px-[104px] text-center"
         >
           <h2 className="sr-only" id="statement-heading">
             My approach

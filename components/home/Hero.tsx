@@ -35,11 +35,11 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative w-full py-20 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative w-full py-12 sm:py-16 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       <div className="mx-auto max-w-[1200px] relative">
-        <div className="hero-panel flex lg:flex-row items-center justify-between gap-12 lg:gap-16 px-0 lg:px-[104px]">
-          <div className="flex flex-col gap-6 w-full lg:w-[433px] lg:pt-8">
+        <div className="hero-panel flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 xl:gap-16">
+          <div className="flex flex-col gap-6 w-full lg:w-[433px] lg:shrink-0 lg:pt-8">
             <ScrollReveal delay={0}>
               <h1
                 className="font-display font-medium leading-[1.2] tracking-tight text-ink text-[clamp(31px,2.5rem+4.5vw,48px)]"
@@ -112,8 +112,8 @@ export function Hero() {
             </ScrollReveal> */}
           </div>
 
-          <div className=" relative w-full lg:max-w-76  flex flex-col gap-6 lg:gap-8 items-center justify-center">
-            <div className="block relative aspect-square rounded-xl overflow-hidden bg-muted-bg border border-muted-border">
+          <div className="relative w-full max-w-[304px] mx-auto lg:mx-0 lg:max-w-[280px] xl:max-w-[304px] flex flex-col gap-6 lg:gap-8 items-center justify-center">
+            <div className="block w-full relative aspect-square rounded-xl overflow-hidden bg-muted-bg border border-muted-border">
               {mounted && (
                 <div className=" inset-0 p-4 aspect-square">
                   <div className="w-full h-full relative rounded-[22px] overflow-hidden">
@@ -177,8 +177,8 @@ export function Hero() {
             </div>
 
             {/* Location tag */}
-            <div className="">
-              <div className="flex items-center gap-8 px-6 py-2 bg-white border border-[rgb(202,211,220)] rounded-full shadow-lg">
+            <div className="w-full flex justify-center">
+              <div className="flex items-center gap-3 sm:gap-6 lg:gap-8 px-4 sm:px-6 py-2 max-w-full bg-white border border-[rgb(202,211,220)] rounded-full shadow-lg">
                 <span className="flex items-center gap-2">
                   <span aria-hidden="true" className="relative flex h-2 w-2">
                     <span className="absolute inset-0 rounded-full bg-green-500 animate-pulse" />
