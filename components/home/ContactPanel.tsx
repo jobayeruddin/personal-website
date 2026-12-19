@@ -32,7 +32,7 @@ export function ContactPanel() {
                 <div className="inline-flex flex-wrap items-center justify-center gap-3 mb-6">
                   <svg
                     aria-hidden="true"
-                    className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0 text-accent"
+                    className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0 text-white"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
