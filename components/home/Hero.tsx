@@ -39,15 +39,21 @@ export function Hero() {
     >
       <div className="mx-auto max-w-[1200px] relative">
         <div className="hero-panel flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 xl:gap-16">
-          <div className="flex flex-col gap-6 w-full lg:w-[433px] lg:shrink-0 lg:pt-8">
+          <div className="flex flex-col gap-6 w-full lg:w-[433px] lg:shrink-0 lg:pt-8 order-2 lg:order-1">
             <ScrollReveal delay={0}>
               <h1
                 className="font-display font-medium leading-[1.2] tracking-tight text-ink text-[clamp(31px,2.5rem+4.5vw,48px)]"
                 id="hero-title"
               >
-                <span className="block">I&apos;m crafting software that</span>
+                {/* <span className="block">I&apos;m crafting software that</span>
                 <span className="block">users want to open again,</span>
-                <span className="block">again, and again...</span>
+                <span className="block">again, and again...</span> */}
+                <span className="block">Crafting softwares</span>
+                <span className="block">of the User,</span>
+                <span className="block">as a User,</span>
+                <span className="block">for the User</span>
+
+
               </h1>
             </ScrollReveal>
 
@@ -112,7 +118,7 @@ export function Hero() {
             </ScrollReveal> */}
           </div>
 
-          <div className="relative w-full max-w-[304px] mx-auto lg:mx-0 lg:max-w-[280px] xl:max-w-[304px] flex flex-col gap-6 lg:gap-8 items-center justify-center">
+          <div className="relative w-full max-w-[304px] mx-auto lg:mx-0 lg:max-w-[280px] xl:max-w-[304px] flex flex-col gap-6 lg:gap-8 items-center justify-center order-1 lg:order-2">
             <div className="block w-full relative aspect-square rounded-xl overflow-hidden bg-muted-bg border border-muted-border">
               {mounted && (
                 <div className=" inset-0 p-4 aspect-square">
