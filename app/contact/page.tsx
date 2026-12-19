@@ -16,8 +16,8 @@ export default function ContactPage() {
           className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-bg"
         >
           <div className="mx-auto max-w-[1200px]">
-            <div className="flex items-start">
-              <div className="my-auto">
+            <div className="flex flex-col lg:flex-row items-start">
+              <div className="my-auto lg:order-1 order-2">
                 <h1
                   className="font-display font-semibold leading-[1.02] tracking-tight text-ink text-[clamp(2.5rem,1.5rem+4.5vw,5.5rem)] mb-4"
                   id="contact-heading"
@@ -112,7 +112,7 @@ export default function ContactPage() {
                   </Link>
                 </div> */}
               </div>
-              <div className="w-1/2">
+              <div className="w-full lg:w-1/2 lg:order-2 order-1">
                 <LottiePlaceholder
                   src="/lottie/Astronaut_Illustration.json"
                   label="Contact visual"

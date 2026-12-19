@@ -4,6 +4,7 @@ import { about, languages } from "@/content/about";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { PillTag } from "@/components/ui/PillTag";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { LottiePlaceholder } from "../ui/LottiePlaceholder";
 
 export function AboutPanel() {
   return (
@@ -53,8 +54,19 @@ export function AboutPanel() {
           </div>
 
           {/* Right side - portrait/workspace */}
-          <div className="hidden lg:block w-full lg:w-[380px] order-1 lg:order-2">
+          <div className=" lg:block w-full lg:w-[380px] order-1 lg:order-2">
             <div className="relative aspect-square rounded-[56px] overflow-hidden ">
+              <div>
+                <div className="">
+                                <LottiePlaceholder
+                                  src="/lottie/stress_management.json"
+                                  label="Contact visual"
+                                  className=" w-full h-full rounded-lg "
+                                  loop
+                
+                                />
+                              </div>
+              </div>
               {/* <div className="absolute inset-0 flex items-center justify-center">
                 <Placeholder
                   className="w-full h-full rounded-[48px] m-0 border-none"
