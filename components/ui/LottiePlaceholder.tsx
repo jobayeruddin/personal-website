@@ -24,6 +24,7 @@ interface LottiePlaceholderProps {
   src?: string;
   className?: string;
   _aspectRatio?: string;
+  loop?: boolean;
 }
 
 function hashString(str: string): number {
@@ -159,10 +160,11 @@ function generatePoster(lottieSrc: string): Promise<string> {
 }
 
 export const LottiePlaceholder = forwardRef<HTMLDivElement, LottiePlaceholderProps>(
-  ({ className, label, src, _aspectRatio, ...props }, ref) => {
+  ({ className, label, src, _aspectRatio, loop = true, ...props }, ref) => {
     const { files: lottieFiles } = useLottieFiles();
     const isPicsum = src ? PICSUM_RE.test(src) : false;
-    const shouldUseLottie = !src || isPicsum;
+    const isLottieJson = src ? /\.json(?:$|[?#])/i.test(src) : false;
+    const shouldUseLottie = !src || isPicsum || isLottieJson;
     const [lottieSrc, setLottieSrc] = useState<string | null>(null);
     const [caption, setCaption] = useState<string>("loading…");
     const [isActive, setIsActive] = useState(false);
@@ -178,6 +180,15 @@ export const LottiePlaceholder = forwardRef<HTMLDivElement, LottiePlaceholderPro
       if (!shouldUseLottie) return;
       mountedRef.current = true;
 
+      if (isLottieJson && src) {
+        setLottieSrc(src);
+        setCaption("animation");
+
+        return () => {
+          mountedRef.current = false;
+        };
+      }
+
       const h = hashString(label);
       const lottieIndex = h % (lottieFiles.length || 1);
       const captionIndex = (h >>> 16) % captions.length;
@@ -187,7 +198,7 @@ export const LottiePlaceholder = forwardRef<HTMLDivElement, LottiePlaceholderPro
       return () => {
         mountedRef.current = false;
       };
-    }, [label, shouldUseLottie, lottieFiles]);
+    }, [label, shouldUseLottie, lottieFiles, isLottieJson, src]);
 
     useEffect(() => {
       if (!shouldUseLottie) return;
@@ -224,6 +235,26 @@ export const LottiePlaceholder = forwardRef<HTMLDivElement, LottiePlaceholderPro
     const handlePointerLeave = () => setIsActive(false);
     const handleFocus = () => setIsActive(true);
     const handleBlur = () => setIsActive(false);
+
+    if (isLottieJson && src) {
+      return (
+        <div
+          ref={ref}
+          role="img"
+          aria-label={label}
+          className={clsx("relative w-full h-full", className)}
+          {...props}
+        >
+          <LottieLight
+            src={src}
+            style={{ width: "100%", height: "100%" }}
+            loop={loop}
+            autoplay
+            aria-hidden="true"
+          />
+        </div>
+      );
+    }
 
     if (!shouldUseLottie && src) {
       return (

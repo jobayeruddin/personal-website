@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { siteConfig } from "@/content/site";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { LottiePlaceholder } from "@/components/ui/LottiePlaceholder";
 
 export default function ContactPage() {
   return (
@@ -15,8 +16,8 @@ export default function ContactPage() {
           className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-bg"
         >
           <div className="mx-auto max-w-[1200px]">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-[65ch]">
-              <div>
+            <div className="flex items-start">
+              <div className="my-auto">
                 <h1
                   className="font-display font-semibold leading-[1.02] tracking-tight text-ink text-[clamp(2.5rem,1.5rem+4.5vw,5.5rem)] mb-4"
                   id="contact-heading"
@@ -111,15 +112,15 @@ export default function ContactPage() {
                   </Link>
                 </div> */}
               </div>
+              <div className="w-1/2">
+                <LottiePlaceholder
+                  src="/lottie/Astronaut_Illustration.json"
+                  label="Contact visual"
+                  className=" w-full h-full rounded-lg "
+                  loop
 
-              {/* <div className="hidden lg:block">
-                <div className="aspect-square rounded-[12px] overflow-hidden bg-muted-bg border border-muted-border max-w-[300px] mx-auto">
-                  <Placeholder
-                    className="w-full h-full m-0 rounded-none border-none"
-                    label="Contact visual"
-                  />
-                </div>
-              </div> */}
+                />
+              </div>
             </div>
           </div>
         </section>
