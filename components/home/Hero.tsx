@@ -37,9 +37,9 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative w-full py-12 sm:py-16 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1200px] relative">
+      <div className="mx-auto max-w-max relative">
         <div className="hero-panel flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 xl:gap-16">
-          <div className="flex flex-col gap-6 w-full lg:w-[433px] lg:shrink-0 lg:pt-8 order-2 lg:order-1">
+          <div className="flex flex-col gap-6 w-full lg:w-108.25 lg:shrink-0 lg:pt-8 order-2 lg:order-1">
             <ScrollReveal delay={0}>
               <h1
                 className="font-display font-medium leading-[1.2] tracking-tight text-ink text-[clamp(31px,2.5rem+4.5vw,48px)]"
@@ -59,7 +59,7 @@ export function Hero() {
 
             <ScrollReveal delay={100}>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <LinkActionButton
+                {/* <LinkActionButton
                   withStars
                   className="w-full sm:w-auto"
                   href="/contact"
@@ -67,6 +67,15 @@ export function Hero() {
                   variant="primary"
                 >
                   {siteConfig.primaryButton.label}
+                </LinkActionButton> */}
+                <LinkActionButton
+                  download
+                  className="w-full sm:w-auto"
+                  href="/Jobayer_Uddin_Resume.pdf"
+                  size="large"
+                  variant="primary"
+                >
+                  Download Resume
                 </LinkActionButton>
                 <LinkActionButton
                   className="w-full sm:w-auto"
