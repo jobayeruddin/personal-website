@@ -69,12 +69,12 @@ export function Statement() {
       <div className="mx-auto max-w-[1200px]">
         <div
           ref={containerRef}
-          className="bg-white flex flex-col items-center justify-center min-h-[50vh] lg:min-h-[80vh] px-2 sm:px-8 lg:px-[104px] text-center"
+          className="bg-white flex flex-col items-center justify-center min-h-[20vh] lg:min-h-[50vh] px-2 sm:px-8 lg:px-[104px] text-center"
         >
           <h2 className="sr-only" id="statement-heading">
             My approach
           </h2>
-          <p className="font-display font-medium leading-[1.2] text-ink text-[clamp(36px,2rem+4vw,61px)] max-w-[992px]">
+          <p className="font-display font-medium leading-[1.2] text-ink text-2xl  lg:text-[clamp(36px,2rem+4vw,61px)] max-w-[992px]">
             {statementWords.map((word, i) => (
               <span
                 key={i}

@@ -13,7 +13,7 @@ export default function ContactPage() {
       <main>
         <section
           aria-labelledby="contact-heading"
-          className="w-full py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-bg"
+          className="w-full py-10 lg:py-24 px-4 sm:px-6 lg:px-8 bg-bg"
         >
           <div className="mx-auto max-w-[1200px]">
             <div className="flex flex-col lg:flex-row items-start">
