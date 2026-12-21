@@ -177,6 +177,30 @@
   }
 
   /* Ngulak-specific utilities */
+  .gray-gradient {
+    position: relative;
+    isolation: isolate;
+  }
+  .gray-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        circle 180px at var(--pointer-x, 50%) var(--pointer-y, 50%),
+        rgba(155, 168, 181, 0.2),
+        transparent 100%
+      ),
+      linear-gradient(to bottom, var(--color-muted-bg), var(--color-bg));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+  .gray-gradient:hover::before {
+    opacity: 1;
+  }
   .hero-panel {
     background: linear-gradient(to bottom, var(--color-muted-bg), var(--color-bg));
     border-radius: var(--radius-xl);

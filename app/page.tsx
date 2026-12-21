@@ -11,6 +11,7 @@ import { FeedbackSection } from "@/components/home/FeedbackSection";
 import { LogoStrip } from "@/components/home/LogoStrip";
 import { ContactPanel } from "@/components/home/ContactPanel";
 import { Expertise } from "@/components/home/Expertise";
+import { BentoExpertiseV2 } from "@/components/home/BentoExpertiseV2";
 
 export default function HomePage() {
   return (
@@ -20,7 +21,9 @@ export default function HomePage() {
         <Hero />
         <WorksRows />
         <AboutPanel />
-        <Expertise />
+        {/* <Expertise /> */}
+        {/* <BentoExpertise /> */}
+        <BentoExpertiseV2 />
         <Statement />
         {/* <CertificatesSection /> */}
         {/* <SkillsSection /> */}

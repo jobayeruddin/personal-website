@@ -204,7 +204,23 @@ export function BentoExpertise() {
                 className={`h-full ${tileLayouts[index]}`}
                 delay={index * 70}
               >
-                <article className="h-full flex flex-col bg-white border border-[rgb(202,211,220)] rounded-[32px] p-6 lg:p-7 hover:border-accent/30 transition-colors duration-220">
+                <article
+                  className="h-full flex flex-col bg-white border border-[rgb(202,211,220)] rounded-[32px] p-6 lg:p-7 hover:border-accent/30 transition-colors duration-220 gray-gradient"
+                  onPointerMove={(event) => {
+                    if (event.pointerType === "touch") return;
+
+                    const bounds = event.currentTarget.getBoundingClientRect();
+
+                    event.currentTarget.style.setProperty(
+                      "--pointer-x",
+                      `${event.clientX - bounds.left}px`,
+                    );
+                    event.currentTarget.style.setProperty(
+                      "--pointer-y",
+                      `${event.clientY - bounds.top}px`,
+                    );
+                  }}
+                >
                   <div className="flex items-start gap-4 mb-5">
                     <div className="flex-shrink-0">{expertiseIcons[index]}</div>
                     <h3 className="font-display font-semibold text-ink text-[20px] lg:text-[22px] leading-[1.3] mt-1">
